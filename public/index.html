@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BlinkLink – Blink and It’s Short!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Maven+Pro:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #ffe066;
+      --orange: #ff8f32;
+      --purple: #6a3772;
+      --gray: #23242a;
+      --lav: #e0c3fc;
+      --cardbg: #fbfaff;
+      --white: #fff;
+      --accent: #ffb56b;
+      --tbl-head: #fcf0da;
+      --card-border: 3.5px solid rgba(255, 143, 50, 0.45);
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Roboto', 'Maven Pro', Arial, sans-serif;
+      background: linear-gradient(124deg, var(--orange) 0%, var(--yellow) 60%, var(--purple) 100%);
+    }
+    .main-container {
+      width: 100vw;
+      min-height: 100vh;
+      box-sizing: border-box;
+      background: linear-gradient(to top right, var(--white) 88%, var(--lav) 100%);
+      padding: 42px 0 50px 0;
+      border-radius:0 0 48px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+    }
+    h1 {
+      font-family: 'Maven Pro', Arial, sans-serif;
+      font-size: 2.3em;
+      letter-spacing: -.7px;
+      margin-bottom: 5px;
+      text-align:center;
+      background: linear-gradient(100deg, var(--orange) 30%, var(--purple) 100%);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      font-weight: 700;
+    }
+    .desc {
+      font-size: 1.13em;
+      color: var(--gray);
+      opacity: .75;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: 500;
+      letter-spacing:.04em;
+    }
+    .form-card, .table-card {
+      background: var(--cardbg);
+      border: var(--card-border);
+      border-radius: 22px;
+      backdrop-filter: blur(2px);
+      box-sizing: border-box;
+      margin-bottom: 18px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 2px 18px 7px rgba(255,143,50,0.09), 0 1px 7px rgba(106,55,114,.07);
+    }
+    .form-card {
+      padding: 36px 34px 20px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .form-group {
+      display: flex; flex-direction: column; gap: 12px;
+      background: rgba(255,224,102,0.13);
+      padding: 14px 8px 14px 8px;
+      border-radius: 14px;
+      box-shadow: 0 1px 16px #fcf0da23;
+      margin-bottom: 2px;
+    }
+    label {
+      color: var(--purple);
+      margin-bottom: 4px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      font-size:1.09em;
+      font-family:'Maven Pro',Arial;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 1.18em 1.13em;
+      border-radius: 13px;
+      border: 2.8px solid rgba(255,143,50,0.53);
+      font-size: 1.13em;
+      background: #fff8ef;
+      font-family: 'Roboto', Arial, sans-serif;
+      margin-bottom:1px;
+      box-shadow: 0 2px 9px #ffb56b22;
+      outline:none;
+      transition: border 0.19s, box-shadow 0.19s, background 0.12s;
+    }
+    input:focus { border:3px solid var(--purple); background:#fff9e3;}
+    button {
+      width: 100%;
+      padding: 1.14em 0;
+      background: linear-gradient(90deg,var(--orange),var(--purple));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.10em;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      font-family:'Maven Pro', Arial;
+      margin-top: 10px;
+      letter-spacing:.07em;
+      box-shadow: 0 1.5px 12px #ff8f3244;
+      transition: background 0.17s;
+    }
+    button:hover { background: linear-gradient(90deg,var(--purple),var(--orange)); }
+    .result-box, .error-message {
+      margin-top: 14px;
+      font-size: 1.11em;
+      font-family: 'Roboto';
+      text-align: center;
+      width: 100%;
+      word-break: break-all;
+    }
+    .result-box { color: var(--orange);}
+    .result-box a { color: var(--purple); font-weight: bold; text-decoration: underline;}
+    .result-btns {
+      margin-top: 10px; margin-bottom:10px;
+      display:flex;justify-content:center;gap:13px;flex-wrap:wrap;
+    }
+    .copy-btn, .qr-btn {
+      background: var(--yellow);
+      color: var(--purple);
+      border: 2.5px solid var(--orange);
+      padding: 9px 23px;
+      border-radius: 13px;
+      font-size: 1em;
+      cursor:pointer;
+      font-weight: 600;
+      margin-bottom:3px;
+      font-family:'Maven Pro', Arial;
+      transition: background 0.14s, color 0.15s;
+    }
+    .copy-btn:hover,.qr-btn:hover{ background: var(--orange); color: var(--white);}
+    .error-message { color:#e42a1f; }
+    .table-card {
+      padding: 8px 15px 13px 15px;
+      margin-bottom: 0px;
+    }
+    .table-card-title {
+      font-family:'Maven Pro',Arial;
+      color:var(--orange);
+      font-size:1.11em;
+      font-weight:700;
+      margin-bottom: 10px;
+      margin-left:4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family:'Roboto',Arial;
+      background: transparent;
+    }
+    thead {
+      background: var(--tbl-head);
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 6px;
+      font-size: 1.04em;
+    }
+    th {
+      color: var(--purple);
+      font-family:'Maven Pro',Arial;
+      font-weight:600;
+      letter-spacing:.01em;
+      border-bottom:1.9px solid var(--lav);
+    }
+    td {
+      font-weight: 500;
+      color:var(--gray)
+    }
+    td.shorturl {
+      font-family:'Maven Pro',Arial;
+      font-size: 1.07em;
+      font-weight:600;
+      color:var(--orange);
+      word-break: break-all;
+    }
+    .table-btns button {
+      margin-right:5px;
+    }
+    .copy-btn-small, .qr-btn-small {
+      background: var(--purple);
+      color: var(--yellow);
+      border: 2.3px solid var(--orange);
+      padding: 4px 13px;
+      border-radius: 8px;
+      font-size: 1.01em;
+      cursor:pointer;
+      font-weight: 600;
+      margin-bottom:1.5px;
+      font-family:'Maven Pro', Arial;
+      transition: background 0.13s,color 0.13s;
+    }
+    .copy-btn-small:hover,.qr-btn-small:hover{ background: var(--orange); color: #fff;}
+    .click-badge {
+      display:inline-block;background:var(--yellow);
+      color:var(--purple); border-radius:8px;padding: 2px 11px;
+      font-weight:700;font-size:1em;margin-left:2px;
+      border: 2px solid rgba(255,143,50,0.53);
+    }
+    /* Copied popup */
+    .copied-popup {
+      position: fixed;
+      top: 34px;
+      right: 32px;
+      background: rgba(255, 143, 50, 0.99);
+      color: #fff;
+      padding: 18px 30px 16px 24px;
+      border-radius: 20px;
+      box-shadow: 0 6px 33px #6a377249;
+      font-family: 'Maven Pro', Arial, sans-serif;
+      font-size: 1.18em;
+      font-weight: 700;
+      z-index: 2300;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-35px) scale(.98);
+      transition: opacity 0.32s, transform 0.32s;
+    }
+    .copied-popup.active {
+      opacity: 1;
+      pointer-events:auto;
+      transform: translateY(0) scale(1.09);
+    }
+    /* Modern QR close button */
+    #qr-close {
+      position:absolute;
+      top: 9px;
+      right: 17px;
+      background: #fff;
+      border:none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      box-shadow: 0 1px 7px #ffb56b25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor:pointer;
+      z-index: 3;
+      border: 2px solid rgba(255,143,50,0.22);
+      transition: background 0.20s, box-shadow 0.22s;
+    }
+    #qr-close svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--orange);
+      display: block;
+      transition: fill 0.18s;
+    }
+    #qr-close:hover {
+      background: var(--orange);
+      box-shadow: 0 2px 12px #ffb56bcc;
+    }
+    #qr-close:hover svg {
+      fill: #fff;
+    }
+    #qr-modal {
+      display:none; position:fixed;top:0;left:0;width:100vw;height:100vh;
+      background:rgba(255,172,51,0.08); align-items:center;justify-content:center;z-index:999;
+    }
+    #qr-modal-content {
+      position:relative;
+      background:#fff; padding:2em 1.4em 1.2em 1.4em; border-radius:15px;
+      box-shadow:0 3px 18px #ffb56b33;
+      width: 222px; text-align:center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2.8em;
+    }
+    @media (max-width:800px){
+      .main-container{padding:10px 0 15px 0;}
+      .form-card,.table-card{max-width:99vw;}
+      th,td {font-size:.92em;padding: 7px 3px;}
+      .form-group{padding:11px 3px;}
+      #copied-popup{top:14px;right:10px;}
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+  <div class="main-container">
+    <h1>BlinkLink: Create, Secure, Copy, QR Your Links</h1>
+    <div class="desc">Create secure, one-click, reusable short links for your projects, events, and ideas.</div>
+    <div class="form-card">
+      <form class="form-group" onsubmit="return false;">
+        <label for="longUrlInput">Long URL</label>
+        <input type="text" id="longUrlInput" placeholder="Paste a long URL here">
+        <label for="customSlugInput">Custom Code (optional)</label>
+        <input type="text" id="customSlugInput" placeholder="e.g. cool-link">
+        <label for="urlPasswordInput">Password (optional)</label>
+        <input type="password" id="urlPasswordInput" placeholder="Protect your link with password">
+        <button id="shortenBtn">Generate Link</button>
+      </form>
+      <div class="result-box" id="result"></div>
+      <div class="error-message" id="error"></div>
+    </div>
+    <div class="table-card" id="table-card">
+      <div class="table-card-title">Recent Links</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Short Link</th>
+            <th>Copy</th>
+            <th>QR</th>
+            <th>Clicks</th>
+          </tr>
+        </thead>
+        <tbody id="history-table"></tbody>
+      </table>
+    </div>
+  </div>
+  <div id="qr-modal">
+    <div id="qr-modal-content">
+      <button id="qr-close" onclick="closeQR()">
+        <svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
+          <line x1="6" y1="6" x2="16" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="16" y1="6" x2="6" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <canvas id="qr-canvas"></canvas>
+      <h3 style="color:var(--orange);font-weight:600;font-size:1.17em;margin-top:20px;">QR Code</h3>
+    </div>
+  </div>
+  <div id="copied-popup" class="copied-popup">Copied!</div>
+  <script>
+    const shortenBtn = document.getElementById('shortenBtn');
+    const longUrlInput = document.getElementById('longUrlInput');
+    const customSlugInput = document.getElementById('customSlugInput');
+    const urlPasswordInput = document.getElementById('urlPasswordInput');
+    const result = document.getElementById('result');
+    const error = document.getElementById('error');
+    const historyTable = document.getElementById('history-table');
+    const copiedPopup = document.getElementById('copied-popup');
+    let linkHistory = JSON.parse(sessionStorage.getItem("linkHistory")||"[]");
+    function saveHistory() { sessionStorage.setItem("linkHistory", JSON.stringify(linkHistory)); }
+    function isValidUrl(str) { try { new URL(str); return true;} catch (e) {return false;} }
+    function showCopiedPopup() {
+      copiedPopup.classList.add('active');
+      setTimeout(() => {
+        copiedPopup.classList.remove('active');
+      }, 1400);
+    }
+    shortenBtn.onclick = async function() {
+      const longUrl = longUrlInput.value.trim();
+      const customSlug = customSlugInput.value.trim();
+      const password = urlPasswordInput.value.trim();
+      result.innerHTML = ""; error.textContent = "";
+      if (!longUrl || !isValidUrl(longUrl)) {
+        error.textContent = "Please enter a valid URL.";
+        return;
+      }
+      shortenBtn.disabled = true;
+      shortenBtn.textContent = 'Working...';
+      try {
+        const bodyObj = { url: longUrl };
+        if (customSlug) bodyObj.customSlug = customSlug;
+        if (password.length > 0) bodyObj.password = password;
+        const response = await fetch('/url', {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bodyObj)
+        });
+        const data = await response.json();
+        if (data.id) {
+          const shortUrl = `${window.location.origin}/url/${data.id}`;
+          result.innerHTML = `
+            <div>Your Short URL:</div>
+            <a href="${shortUrl}" target="_blank" id="shortUrlLink">${shortUrl}</a>
+            <div class="result-btns">
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('${shortUrl}').then(()=>showCopiedPopup()).catch(()=>{})">Copy</button>
+              <button class="qr-btn" onclick="showQR('${shortUrl}')">QR Code</button>
+            </div>
+          `;
+          addToHistory(shortUrl, longUrl, data.id, password);
+        } else if (data.error) {
+          error.textContent = "Error: " + data.error;
+        } else { error.textContent = "Unknown error occurred."; }
+      } catch (err) {
+        error.textContent = "Failed to connect to server.";
+      }
+      shortenBtn.disabled = false;
+      shortenBtn.textContent = 'Generate Link';
+    };
+    function addToHistory(shortUrl, longUrl, id, password) {
+      linkHistory.unshift({shortUrl, longUrl, id, password: password || ""});
+      linkHistory = linkHistory.slice(0,8);
+      saveHistory();
+      showHistory();
+    }
+    async function showHistory() {
+      historyTable.innerHTML = "";
+      for (const row of linkHistory) {
+        let clicks = "-";
+        try {
+          const analytics = await fetch(`/url/analytics/${row.id}`);
+          const data = await analytics.json();
+          clicks = (data.totalClicks !== undefined) ? data.totalClicks : "-";
+        } catch{}
+        historyTable.innerHTML += `
+          <tr>
+            <td class="shorturl"><a href="${row.shortUrl}" target="_blank">${row.shortUrl}</a></td>
+            <td class="table-btns">
+              <button class="copy-btn-small" onclick="navigator.clipboard.writeText('${row.shortUrl}').then(()=>showCopiedPopup()).catch(()=>{})">Copy</button>
+            </td>
+            <td class="table-btns">
+              <button class="qr-btn-small" onclick="showQR('${row.shortUrl}')">QR</button>
+            </td>
+            <td><span class="click-badge">${clicks}</span></td>
+          </tr>
+        `;
+      }
+    }
+    showHistory();
+    function showQR(url) {
+      const modal = document.getElementById('qr-modal');
+      new QRious({element: document.getElementById('qr-canvas'), value: url, size: 160});
+      modal.style.display = 'flex';
+    }
+    function closeQR(){
+      document.getElementById('qr-modal').style.display='none';
+    }
+  </script>
+</body>
+</html>
